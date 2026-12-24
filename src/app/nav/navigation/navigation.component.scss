@@ -2,12 +2,31 @@
   display: flex;
   gap: var(--gap-default);
   width: 100%;
+
+  @media screen and (max-width: 700px) {
+    gap: var(--gap-s);
+  }
+
+  // Narrow screens: the actions stay next to the logo and the decks get their own row in the header.
+  @media screen and (max-width: 640px) {
+    display: contents;
+  }
 }
 
 .nav {
   align-items: center;
   display: flex;
+  flex-wrap: wrap;
   gap: var(--gap-default);
+
+  @media screen and (max-width: 700px) {
+    gap: var(--gap-s);
+  }
+
+  @media screen and (max-width: 640px) {
+    order: 1;
+    width: 100%;
+  }
 }
 
 .icon-btn {
@@ -43,14 +62,6 @@
   padding: var(--padding-s) var(--padding-m);
 }
 
-.deck-nav {
-  align-items: center;
-  display: flex;
-  flex: 1 1 auto;
-  gap: var(--gap-s);
-  overflow-x: auto;
-}
-
 .deck-pill {
   background: var(--white);
   border: 2px solid var(--dd-ink);
@@ -66,6 +77,10 @@
   padding: var(--padding-s) var(--padding-m);
   text-decoration: none;
   text-transform: capitalize;
+
+  @media screen and (max-width: 640px) {
+    padding-inline: var(--padding-s);
+  }
 
   &[aria-current="page"] {
     background: var(--dd-pink);

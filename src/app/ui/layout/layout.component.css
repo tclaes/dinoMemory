@@ -1,10 +1,8 @@
 :host {
-  --_header-height: var(--header-height, 78px);
-
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  max-height: 100dvh;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh;
   overflow: hidden;
   position: relative;
 
@@ -40,6 +38,15 @@ header {
   gap: var(--gap-l);
   padding: var(--padding-default) var(--padding-l);
   z-index: 2;
+
+  @media screen and (max-width: 700px) {
+    gap: var(--gap-s);
+    padding: var(--padding-s) var(--padding-default);
+  }
+
+  @media screen and (max-width: 640px) {
+    flex-wrap: wrap;
+  }
 }
 
 .header_logo {
@@ -57,5 +64,6 @@ header {
 
 main {
   container: main / inline-size;
-  height: calc(100dvh - var(--_header-height));
+  grid-row: 2;
+  min-height: 0;
 }
