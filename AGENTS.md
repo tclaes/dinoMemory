@@ -15,6 +15,6 @@
 ## Running things
 
 - Commands: `package.json` scripts. The shell starts in the repo root.
-- e2e: `npm run e2e` boots the Auth and Firestore emulators and the dev server itself (needs JDK 21).
+- e2e: `npm run e2e` boots the Auth and Firestore emulators and the dev server itself (needs JDK 21; `firebase-tools` is pinned in `playwright.config.ts`).
 - `src/environments/` is gitignored; e2e uses `environment.e2e.ts` via an `angular.json` fileReplacement.
 - CI: `test.yml` (lint, unit, e2e), `deploy.yml` (master → live), `firebase-hosting-pull-request.yml` (PR previews).

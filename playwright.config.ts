@@ -13,7 +13,8 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: 'npx firebase-tools emulators:start --only auth,firestore --project dinomemory-10d97',
+      // Pinned: an unpinned npx takes the newest release, and version 16 needs JDK 25 while CI has JDK 21.
+      command: 'npx --yes firebase-tools@15.40.0 emulators:start --only auth,firestore --project dinomemory-10d97',
       // Firestore comes up before Auth, so this only detects a running emulator; e2e/global-setup.ts waits for Auth too.
       // If only Auth is running this is not reused and the start fails loudly.
       url: 'http://127.0.0.1:8080',
