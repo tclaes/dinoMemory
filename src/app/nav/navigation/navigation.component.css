@@ -1,0 +1,86 @@
+:host {
+  display: flex;
+  gap: var(--gap-default);
+  width: 100%;
+
+  @media screen and (max-width: 700px) {
+    gap: var(--gap-s);
+  }
+}
+
+.deck-list {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-default);
+  list-style: none;
+
+  @media screen and (max-width: 700px) {
+    gap: var(--gap-s);
+  }
+}
+
+.profile-label {
+  display: none;
+}
+
+.profile-btn {
+  background: var(--dd-blue);
+  color: var(--white);
+  text-decoration: none;
+}
+
+.ghost-btn {
+  padding: var(--padding-s) var(--padding-m);
+}
+
+.deck-pill {
+  display: inline-flex;
+  padding: var(--padding-s) var(--padding-m);
+  text-decoration: none;
+  text-transform: capitalize;
+
+  &[aria-current="page"] {
+    background: var(--dd-pink);
+    color: var(--white);
+  }
+}
+
+.header-actions {
+  align-items: center;
+  display: flex;
+  gap: var(--gap-s);
+  margin-left: auto;
+}
+
+.mobile-menu {
+  .deck-list, .header-actions {
+    align-items: stretch;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: var(--gap-default);
+    margin: 0;
+  }
+
+  .deck-pill, .profile-btn, .ghost-btn {
+    align-items: center;
+    display: flex;
+    font-size: var(--font-size-ml);
+    gap: var(--gap-s);
+    height: auto;
+    justify-content: center;
+    padding: var(--padding-default);
+    width: 100%;
+  }
+
+  /* Not by color alone: high contrast mode drops the background. */
+  .deck-pill[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.25em;
+  }
+
+  .profile-label {
+    display: inline;
+  }
+}
