@@ -6,7 +6,7 @@ export type ButtonVariant = "primary" | "secondary" | "ghost" | "icon";
 @Component({
   selector: "button[appButton]",
   template: "<ng-content/>",
-  styleUrl: "./button.component.scss",
+  styleUrl: "./button.component.css",
   host: {
     class: "focusable",
     "[attr.data-variant]": "variant()",

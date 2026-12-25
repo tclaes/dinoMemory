@@ -1,4 +1,4 @@
-// Variants and states only set these properties, so the focus ring of .focusable always wins over the shadow.
+/* Variants and states only set these properties, so the focus ring of .focusable always wins over the shadow. */
 :host {
   --button-background: var(--white);
   --button-background-hover: var(--dd-yellow);
@@ -40,7 +40,7 @@
   width: 44px;
 }
 
-// Touch screens keep :hover after a tap, so only a real pointer gets it.
+/* Touch screens keep :hover after a tap, so only a real pointer gets it. */
 @media (hover: hover) {
   :host(:hover:enabled) {
     --button-shadow: 5px 5px 0 var(--dd-ink);
