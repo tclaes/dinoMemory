@@ -1,0 +1,43 @@
+.message {
+  align-items: center;
+  background: var(--white);
+  border: 2px solid var(--dd-ink);
+  border-radius: var(--radius-l);
+  bottom: var(--margin-default);
+  box-shadow: 4px 4px 0 var(--dd-ink);
+  color: var(--dd-ink);
+  display: flex;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-base);
+  gap: var(--gap-s);
+  left: 50%;
+  max-width: calc(100vw - 32px);
+  padding: var(--padding-s) var(--padding-default);
+  position: fixed;
+  transform: translateX(-50%);
+  width: max-content;
+  z-index: 10;
+}
+
+button {
+  border: 0;
+  border-radius: var(--radius-s);
+  color: inherit;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.reload {
+  background: var(--dd-pink);
+  border: 2px solid var(--dd-ink);
+  color: var(--white);
+  font-weight: var(--font-weight-semibold);
+  padding: var(--padding-xs) var(--padding-default);
+}
+
+.close {
+  background: none;
+  display: flex;
+  padding: var(--padding-xs);
+}
