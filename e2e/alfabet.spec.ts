@@ -138,7 +138,12 @@ test.describe('Alfabet deck', () => {
     await expect(scoreboard).toHaveCSS('opacity', '1');
     await expect(scoreboard.getByRole('heading')).toHaveText(/^You're #\d+$/);
 
-    await scoreboard.getByRole('button', { name: 'New game?' }).click();
+    const newGame = scoreboard.getByRole('button', { name: 'New game?' });
+    await expect(newGame).toBeFocused();
+    const background = await newGame.evaluate((button) => getComputedStyle(button).backgroundColor);
+    await newGame.hover();
+    await expect(newGame).not.toHaveCSS('background-color', background);
+    await newGame.click();
 
     await expect(page.locator('app-scoreboard')).toHaveCount(0);
     await expect(page.locator('app-card.matched')).toHaveCount(0);

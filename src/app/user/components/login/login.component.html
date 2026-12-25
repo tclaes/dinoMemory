@@ -47,15 +47,16 @@
 
         <div class="auth-actions">
             <button
+                    appButton
                     [disabled]="!isFormValid()"
-                    class="focusable btn-primary"
                     type="submit"
             >
                 Sign in
             </button>
             <button
+                    appButton
+                    variant="secondary"
                     (click)="loginWithGoogle()"
-                    class="focusable btn-google"
                     type="button"
             >
                 <svg

@@ -18,11 +18,11 @@ module.exports = tseslint.config(
     rules: {
       '@angular-eslint/component-selector': [
         'error',
-        {
-          type: 'element',
-          prefix: 'app',
-          style: 'kebab-case',
-        },
+        [
+          {type: 'element', prefix: 'app', style: 'kebab-case'},
+          // For components that extend a native element, such as button[appButton].
+          {type: 'attribute', prefix: 'app', style: 'camelCase'},
+        ],
       ],
       '@angular-eslint/directive-selector': [
         'error',

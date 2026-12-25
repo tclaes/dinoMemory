@@ -1,11 +1,5 @@
-@use '../header-button';
-
 :host {
   margin-inline-start: auto;
-}
-
-.icon-btn {
-  @include header-button.icon-button;
 }
 
 .menu {

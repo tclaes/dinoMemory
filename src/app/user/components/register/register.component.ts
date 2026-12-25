@@ -8,6 +8,7 @@ import {
 import { form, FormField, required } from "@angular/forms/signals";
 import { RouterLink } from "@angular/router";
 import { AuthService } from "../../../core/auth/services/auth.service";
+import { ButtonComponent } from "../../../ui/button/button.component";
 import { applyCredentialRules } from "../../auth-schema";
 import { User } from "../../model/user";
 
@@ -22,7 +23,7 @@ interface RegisterData {
   templateUrl: "./register.component.html",
   styleUrls: ["./register.component.scss"],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [RouterLink, FormField],
+  imports: [ButtonComponent, RouterLink, FormField],
 })
 export class RegisterComponent {
   registerModel = signal<RegisterData>({ name: "", email: "", password: "" });

@@ -1,0 +1,63 @@
+// Variants and states only set these properties, so the focus ring of .focusable always wins over the shadow.
+:host {
+  --button-background: var(--white);
+  --button-background-hover: var(--dd-yellow);
+  --button-color: var(--dd-ink);
+  --button-shadow: 3px 3px 0 var(--dd-ink);
+
+  align-items: center;
+  background: var(--button-background);
+  border: 2px solid var(--dd-ink);
+  border-radius: var(--radius-l);
+  box-shadow: var(--button-shadow);
+  color: var(--button-color);
+  cursor: pointer;
+  display: flex;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-m);
+  font-weight: var(--font-weight-semibold);
+  gap: var(--gap-sm);
+  justify-content: center;
+  padding: var(--padding-s) var(--padding-l);
+  transition: background-color 0.15s, box-shadow 0.15s;
+}
+
+:host([data-variant="primary"]) {
+  --button-background: var(--dd-pink);
+  --button-background-hover: var(--dd-pink-dark);
+  --button-color: var(--white);
+}
+
+:host([data-variant="ghost"]) {
+  font-size: var(--font-size-s);
+  padding: var(--padding-s) var(--padding-m);
+}
+
+:host([data-variant="icon"]) {
+  flex: none;
+  height: 44px;
+  padding: 0;
+  width: 44px;
+}
+
+// Touch screens keep :hover after a tap, so only a real pointer gets it.
+@media (hover: hover) {
+  :host(:hover:enabled) {
+    --button-shadow: 5px 5px 0 var(--dd-ink);
+
+    background: var(--button-background-hover);
+  }
+}
+
+:host(:active:enabled) {
+  --button-shadow: none;
+
+  background: var(--button-background-hover);
+}
+
+:host(:disabled) {
+  --button-shadow: none;
+
+  cursor: not-allowed;
+  opacity: 0.5;
+}
