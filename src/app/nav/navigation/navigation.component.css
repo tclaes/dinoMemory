@@ -24,7 +24,7 @@
   display: none;
 }
 
-// Links that look like the buttons next to them.
+/* Links that look like the buttons next to them. */
 .deck-pill, .profile-btn {
   background: var(--white);
   border: 2px solid var(--dd-ink);
@@ -85,7 +85,7 @@
     width: 100%;
   }
 
-  // Not by color alone: high contrast mode drops the background.
+  /* Not by color alone: high contrast mode drops the background. */
   .deck-pill[aria-current="page"] {
     text-decoration: underline;
     text-decoration-thickness: 3px;

@@ -2,6 +2,7 @@
 
 - create a new branch for new feature, named `<type>/<kebab-name>` with type `feature`, `fix`, `chore` or `ci`
 - Code style (early returns, KISS, YAGNI, font tokens): see [coding-style.md](docs/coding-style.md) before writing code.
+- Styles: always write native CSS in `.css` files. No Sass mixins or other Sass features, and no new `.scss` files; see [coding-style.md](docs/coding-style.md#styling-native-css).
 
 ## Where things live (`src/app/`)
 

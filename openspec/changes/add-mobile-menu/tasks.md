@@ -13,7 +13,7 @@
 ## 3. Styles
 
 - [x] 3.1 Style the full-screen menu with the existing spacing and font tokens: large pills, highlighted current deck, scrolling when it does not fit; verify with `npm run lint:styles` and screenshots at 320x568, 375x700 and 568x320
-- [x] 3.2 Remove the second-row rules for 640px and below from `navigation.component.scss` and `layout.component.css`; verify the header is one row at 320px and unchanged at 641px and 1280px
+- [x] 3.2 Remove the second-row rules for 640px and below from `navigation.component.css` and `layout.component.css`; verify the header is one row at 320px and unchanged at 641px and 1280px
 - [x] 3.3 Add the fade with `@starting-style`, `allow-discrete` and the `data-closing` fallback, and no animation under `prefers-reduced-motion: reduce`; verify in Chromium, also with native exit animation support switched off
 - [ ] 3.4 Check the fade in a real Firefox
 

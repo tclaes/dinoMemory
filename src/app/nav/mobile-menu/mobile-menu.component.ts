@@ -6,7 +6,7 @@ import { closeTopLayer, supportsTopLayerExit } from "../../ui/top-layer/top-laye
 @Component({
   selector: "app-mobile-menu",
   templateUrl: "./mobile-menu.component.html",
-  styleUrls: ["./mobile-menu.component.scss"],
+  styleUrls: ["./mobile-menu.component.css"],
   imports: [ButtonComponent],
 })
 export class MobileMenuComponent {
