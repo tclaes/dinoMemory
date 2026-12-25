@@ -24,20 +24,32 @@
   display: none;
 }
 
-.profile-btn {
-  background: var(--dd-blue);
-  color: var(--white);
+/* Links that look like the buttons next to them. */
+.deck-pill, .profile-btn {
+  background: var(--white);
+  border: 2px solid var(--dd-ink);
+  border-radius: var(--radius-l);
+  box-shadow: 3px 3px 0 var(--dd-ink);
+  color: var(--dd-ink);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-s);
+  font-weight: var(--font-weight-semibold);
   text-decoration: none;
 }
 
-.ghost-btn {
-  padding: var(--padding-s) var(--padding-m);
+.profile-btn {
+  align-items: center;
+  background: var(--dd-blue);
+  color: var(--white);
+  display: flex;
+  height: 44px;
+  justify-content: center;
+  width: 44px;
 }
 
 .deck-pill {
   display: inline-flex;
   padding: var(--padding-s) var(--padding-m);
-  text-decoration: none;
   text-transform: capitalize;
 
   &[aria-current="page"] {
@@ -62,7 +74,7 @@
     margin: 0;
   }
 
-  .deck-pill, .profile-btn, .ghost-btn {
+  .deck-pill, .profile-btn, .log-out {
     align-items: center;
     display: flex;
     font-size: var(--font-size-ml);

@@ -11,13 +11,14 @@ import {
   AuthService,
   WrongPasswordError,
 } from "../core/auth/services/auth.service";
+import { ButtonComponent } from "../ui/button/button.component";
 import { applyPasswordRules } from "./auth-schema";
 
 @Component({
   selector: "app-user",
   templateUrl: "./userprofile.component.html",
   styleUrls: ["./userprofile.component.scss"],
-  imports: [FormField],
+  imports: [ButtonComponent, FormField],
 })
 export class UserprofileComponent {
   private authService = inject(AuthService);

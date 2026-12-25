@@ -131,7 +131,7 @@ describe('ScoreboardComponent', () => {
     it('closes with the close button and reports it', () => {
       const fixture = setup();
 
-      fixture.nativeElement.querySelector('.scoreboard-close').click();
+      fixture.nativeElement.querySelector('[aria-label="Close scoreboard"]').click();
 
       expect(dialogOf(fixture).open).toBe(false);
       expect(closeScoreboard).toHaveBeenCalledTimes(1);

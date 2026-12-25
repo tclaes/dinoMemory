@@ -7,6 +7,7 @@ import { filter, map } from "rxjs";
 import { DeckService } from "../../game/playfield/services/deck.service";
 import { AuthService } from "../../core/auth/services/auth.service";
 import { GlobalService } from "../../game/global/services/global.service";
+import { ButtonComponent } from "../../ui/button/button.component";
 import { MobileMenuComponent } from "../mobile-menu/mobile-menu.component";
 
 /** Up to this width the controls are in the menu instead of the header. */
@@ -15,8 +16,8 @@ const PHONE_QUERY = "(max-width: 640px)";
 @Component({
   selector: "app-navigation",
   templateUrl: "./navigation.component.html",
-  styleUrls: ["../header-controls.css", "./navigation.component.css"],
-  imports: [MobileMenuComponent, NgTemplateOutlet, RouterLink],
+  styleUrls: ["./navigation.component.css"],
+  imports: [ButtonComponent, MobileMenuComponent, NgTemplateOutlet, RouterLink],
 })
 export class NavigationComponent {
   deckService = inject(DeckService);

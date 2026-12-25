@@ -100,16 +100,6 @@
     flex: none;
 }
 
-.scoreboard-close {
-    background: none;
-    border: 0;
-    border-radius: var(--radius-s);
-    color: inherit;
-    cursor: pointer;
-    display: flex;
-    padding: var(--padding-xs);
-}
-
 .scoreboard-summary {
     font-size: var(--font-size-base);
     margin: var(--margin-xs) 0 var(--margin-s);
@@ -117,8 +107,5 @@
 }
 
 #won {
-    // The app theme is dark, so the stock outlined button is light on white here.
-    --mat-button-outlined-label-text-color: var(--dd-ink);
-    --mat-button-outlined-outline-color: var(--dd-ink);
-    margin-top: var(--margin-s);
+    margin: var(--margin-s) auto 0;
 }

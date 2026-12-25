@@ -1,11 +1,13 @@
 import { Component, ElementRef, viewChild } from "@angular/core";
+import { ButtonComponent } from "../../ui/button/button.component";
 import { closeTopLayer, supportsTopLayerExit } from "../../ui/top-layer/top-layer";
 
 /** Menu button with a full-screen menu that shows the projected controls. */
 @Component({
   selector: "app-mobile-menu",
   templateUrl: "./mobile-menu.component.html",
-  styleUrls: ["../header-controls.css", "./mobile-menu.component.css"],
+  styleUrls: ["./mobile-menu.component.css"],
+  imports: [ButtonComponent],
 })
 export class MobileMenuComponent {
   menu = viewChild.required<ElementRef<HTMLDialogElement>>("menu");
