@@ -73,6 +73,12 @@
       "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
       "computedHash": "f768cb44209e0d30e3449b8f95ea3dc8293093f73cfe02127d530db43412cf76"
     },
+    "modern-web-guidance": {
+      "source": "GoogleChrome/modern-web-guidance",
+      "sourceType": "github",
+      "skillPath": "skills/modern-web-guidance/SKILL.md",
+      "computedHash": "22cd7ed1c27ece6a604e5ab8ea45e9f97b507d752d099b4f8075d21c551667f2"
+    },
     "pr": {
       "source": "mattpocock/skills",
       "sourceType": "github",

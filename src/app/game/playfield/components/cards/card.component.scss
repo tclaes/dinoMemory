@@ -73,9 +73,11 @@
   display: none;
   height: 26px;
   justify-content: center;
+  // Shown on a flipped card, which mirrors it: turn the badge back, and use the left side to end up top right.
+  left: 6px;
   position: absolute;
-  right: 6px;
   top: 6px;
+  transform: rotateY(180deg);
   width: 26px;
   z-index: 2;
 }

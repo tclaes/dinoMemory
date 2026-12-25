@@ -53,6 +53,29 @@ test.describe('Alfabet deck', () => {
     await expect(wordCard).toHaveClass(/matched/);
   });
 
+  test('shows the matched badge unmirrored in the top right corner of the card', async ({ page }) => {
+    const letterCard = letterCards(page).first();
+    const letter = await letterCard.getByRole('img').getAttribute('aria-label');
+    await flip(letterCard);
+    await flip(wordCards(page).filter({ has: page.getByRole('img', { name: WORD_FOR_LETTER[letter!] }) }));
+    await expect(letterCard).toHaveClass(/matched/);
+
+    // The check mark starts at its short left stroke; mirrored, that start point is on the right.
+    const badge = await letterCard.evaluate(async (card) => {
+      // Measure after the flip: halfway through, the badge is still on its way to the other side.
+      await Promise.all(card.getAnimations().map((animation) => animation.finished));
+      const cardBox = card.getBoundingClientRect();
+      const badgeBox = card.querySelector('.matched-badge')!.getBoundingClientRect();
+      const path = card.querySelector<SVGPathElement>('.matched-badge path')!;
+      const start = path.getPointAtLength(0).matrixTransform(path.getScreenCTM()!);
+      return {
+        onRight: badgeBox.left > cardBox.left + cardBox.width / 2,
+        startsLeft: start.x < badgeBox.left + badgeBox.width / 2,
+      };
+    });
+    expect(badge).toEqual({ onRight: true, startsLeft: true });
+  });
+
   test('turns a letter and a wrong word back over', async ({ page }) => {
     const letterCard = letterCards(page).first();
     const letter = await letterCard.getByRole('img').getAttribute('aria-label');
