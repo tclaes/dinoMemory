@@ -34,6 +34,8 @@ test.describe('Header on a phone', () => {
       expect((await page.locator('header').boundingBox())!.height).toBeLessThan(80);
 
       await menuButton(page).click();
+      await expect(page.getByRole('button', { name: 'Close menu' })).toBeFocused();
+      await expect(menu(page).getByRole('link', { name: 'dinos' })).toHaveCSS('text-decoration-line', 'underline');
       await expect(menu(page).getByRole('link')).toHaveText(['frameworks', 'dinos', 'alfabet', 'Your profile']);
       for (const control of await menu(page).locator('a, button').all()) {
         await expect(control).toBeInViewport({ ratio: 1 });

@@ -149,6 +149,7 @@ describe('NavigationComponent', () => {
       expect(screen.getAllByRole('navigation', {name: /choose a card set/i})).toHaveLength(1);
       expect(screen.getAllByRole('link').map(link => link.getAttribute('href')))
         .toEqual(['/game/dinos', '/game/alfabet', '/user']);
+      expect(screen.getAllByRole('listitem')).toHaveLength(decks.length);
       expect(screen.getByRole('button', {name: 'Bye!'})).toBeTruthy();
     });
 

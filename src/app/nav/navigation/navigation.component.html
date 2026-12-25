@@ -7,8 +7,8 @@
     </button>
     <dialog #menu (cancel)="onCancel($event)" aria-labelledby="menu-title" class="menu">
         <div class="menu-bar">
-            <h2 class="menu-title" id="menu-title">Menu</h2>
-            <button (click)="closeMenu()" aria-label="Close menu" class="focusable icon-btn" type="button">
+            <h1 class="menu-title" id="menu-title">Menu</h1>
+            <button (click)="closeMenu()" aria-label="Close menu" autofocus class="focusable icon-btn" type="button">
                 <svg aria-hidden="true" fill="none" height="20" viewBox="0 0 24 24" width="20">
                     <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"/>
                 </svg>
@@ -21,15 +21,19 @@
 }
 
 <ng-template #controls>
-    <nav aria-label="Choose a card set" class="nav">
-        @for (deck of decks$(); track deck.name) {
-            <a (click)="chooseDeck(deck.name)"
-               [attr.aria-current]="currentDeck() === deck.name ? 'page' : null"
-               [routerLink]="['/game', deck.name]"
-               class="focusable deck-pill drawer-pill">
-                {{ deck.name }}
-            </a>
-        }
+    <nav aria-label="Choose a card set">
+        <ul class="deck-list">
+            @for (deck of decks$(); track deck.name) {
+                <li>
+                    <a (click)="chooseDeck(deck.name)"
+                       [attr.aria-current]="currentDeck() === deck.name ? 'page' : null"
+                       [routerLink]="['/game', deck.name]"
+                       class="focusable deck-pill drawer-pill">
+                        {{ deck.name }}
+                    </a>
+                </li>
+            }
+        </ul>
     </nav>
 
     <div class="header-actions">

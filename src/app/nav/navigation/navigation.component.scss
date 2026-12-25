@@ -8,11 +8,12 @@
   }
 }
 
-.nav {
+.deck-list {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
   gap: var(--gap-default);
+  list-style: none;
 
   @media screen and (max-width: 700px) {
     gap: var(--gap-s);
@@ -34,7 +35,7 @@
 }
 
 .menu-btn {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .profile-label {
@@ -115,6 +116,12 @@
     gap: var(--gap-l);
   }
 
+  &::backdrop {
+    background: transparent;
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
   // data-closing starts the exit transition in browsers that cannot animate a closing top layer element.
   &:is([open]):where(:not([data-closing])) {
     opacity: 1;
@@ -124,7 +131,7 @@
     }
   }
 
-  .nav, .header-actions {
+  .deck-list, .header-actions {
     align-items: stretch;
     flex-direction: column;
     flex-wrap: nowrap;
@@ -143,6 +150,13 @@
     justify-content: center;
     padding: var(--padding-default);
     width: 100%;
+  }
+
+  // Not by color alone: high contrast mode drops the background.
+  .deck-pill[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.25em;
   }
 
   .profile-label {

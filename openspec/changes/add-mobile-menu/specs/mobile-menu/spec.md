@@ -34,6 +34,13 @@ Choosing the "Menu" button SHALL open a menu that covers the whole screen and co
 - **WHEN** the items are taller than the screen, such as on a phone held sideways
 - **THEN** the menu scrolls, so that every item and the close button can be reached
 
+### Requirement: Menu marks the current deck without relying on color
+The link of the deck being played SHALL be marked in the menu with an underline in addition to its background color.
+
+#### Scenario: Current deck in the menu
+- **WHEN** the player is playing "dinos" and opens the menu
+- **THEN** the link "dinos" is underlined and the other deck links are not
+
 ### Requirement: Choosing a menu item closes the menu
 Choosing any item in the menu SHALL close the menu and do what the same control does in the header on wider screens.
 
