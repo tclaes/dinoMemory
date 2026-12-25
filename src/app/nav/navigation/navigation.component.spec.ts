@@ -165,16 +165,6 @@ describe('NavigationComponent', () => {
       expect(stopGame).not.toHaveBeenCalled();
     });
 
-    it('closes by hand on Esc where the browser cannot animate the exit', async () => {
-      await renderOpenMenu();
-      const cancel = new Event('cancel', {cancelable: true});
-
-      screen.getByRole('dialog').dispatchEvent(cancel);
-
-      expect(cancel.defaultPrevented).toBe(true);
-      expect(menuIsOpen()).toBe(false);
-    });
-
     it('closes and opens the chosen deck', async () => {
       await renderOpenMenu();
 

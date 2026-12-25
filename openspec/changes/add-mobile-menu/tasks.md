@@ -7,7 +7,7 @@
 ## 2. Menu in the navigation
 
 - [x] 2.1 Move the deck links, profile link and "Bye!" into one `<ng-template>` in `NavigationComponent`, rendered in the header above 640px and in the menu at 640px and below; verify in `navigation.component.spec.ts` with a fake `BreakpointObserver` that each width has exactly one "Choose a card set" navigation, or none while the menu is closed
-- [x] 2.2 Add the "Menu" button and the modal `<dialog>` with a "Close menu" button; verify with unit tests for open, close by button, close by `Esc`, and removal when the screen becomes wide
+- [x] 2.2 Add `MobileMenuComponent` with the "Menu" button and the modal `<dialog>` with a "Close menu" button; verify with unit tests for open, close by button, close by `Esc`, and removal when the screen becomes wide
 - [x] 2.3 Close the menu when any item is chosen; verify with unit tests that choosing the current deck still restarts the game, "Bye!" still signs out, and closing without choosing does not call `stopGame()`
 
 ## 3. Styles

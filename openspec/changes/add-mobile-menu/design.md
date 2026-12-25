@@ -23,9 +23,9 @@ The scoreboard already uses a native modal `<dialog>`, with a closing helper in 
 It provides the top layer, the inert page behind it, `Esc` and focus return. The dialog is labelled by its visible "Menu" heading; the trigger gets `aria-haspopup="dialog"`.
 Alternatives: the `popover` attribute (leaves the page behind it reachable by keyboard, wrong for a full-screen menu); `MatSidenav` or `@angular/cdk/dialog` (extra abstraction over a platform feature).
 
-### 2. The menu lives in `NavigationComponent`
-The component already owns the decks, the current deck, `restartIfCurrent()` and `logOut()`. It adds the trigger, the dialog, and one `closeMenu()` called by every item.
-Alternative: a separate menu component would need all of that passed in or duplicated.
+### 2. The full-screen menu is its own component
+`MobileMenuComponent` (`nav/mobile-menu/`) owns the trigger, the dialog, opening and closing, and shows whatever is projected into it. `NavigationComponent` keeps the decks, the current deck and `logOut()`, projects its controls into the menu, and calls the menu's `close()` from every item.
+Alternative: keep the dialog in `NavigationComponent`. That mixes the dialog's behaviour and styles with the navigation's.
 
 ### 3. One template, rendered in one place at a time
 The controls go in an `<ng-template>` that is rendered with `NgTemplateOutlet` either directly in the header or inside the dialog. A signal from CDK's `BreakpointObserver.observe('(max-width: 640px)')` picks the place. Only one copy is in the DOM, so there are never two "Choose a card set" navigations.
@@ -33,10 +33,10 @@ When the signal turns false, Angular removes the dialog, which also closes it an
 Alternative: rendering both and hiding one with CSS duplicates the links and landmarks.
 
 ### 4. Same 640px breakpoint in CSS and TypeScript
-Styles inside the menu are scoped to the dialog's class rather than a second media query. The header's wrap rules and the `display: contents`/`order` rules from #133 are removed; the tighter spacing between 640px and 700px stays.
+The control styles for inside the menu are scoped to the menu component's element rather than a second media query. The header's wrap rules and the `display: contents`/`order` rules from #133 are removed; the tighter spacing between 640px and 700px stays.
 
 ### 5. Share the closing helper
-Move `top-layer.ts` and its spec from `game/scoreboard/` to `ui/top-layer/`, because both the scoreboard and the navigation use it. The menu uses `closeTopLayer()` for the close button and items, and the same `cancel` handling as the scoreboard for `Esc`. It does not need the light-dismiss helpers: a full-screen menu has no outside.
+Move `top-layer.ts` and its spec from `game/scoreboard/` to `ui/top-layer/`, because both the scoreboard and the menu use it. The menu uses `closeTopLayer()` for the close button and items, and the same `cancel` handling as the scoreboard for `Esc`. It does not need the light-dismiss helpers: a full-screen menu has no outside.
 
 ### 6. Full-screen layout
 The dialog overrides the browser's default size limits (`max-width`, `max-height`) and fills `100dvh`, with `overflow-y: auto` and `overscroll-behavior: contain`. The top row mirrors the header, with the close button where the menu button was. The lower header would uncover a decorative circle of the layout that is painted over the timer on narrow phones, so the status bar is layered above the circles, as the deck already is. `display: flex` or `grid` is set only on `[open]`, otherwise the closed dialog would be visible. Items keep the existing pill look, full width, at least 44px high. The profile shows its text next to the icon.

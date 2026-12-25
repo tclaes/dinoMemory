@@ -30,7 +30,8 @@ Out of scope: pausing the game, changing the header on wider screens, a new shar
 
 ## Impact
 
-- `src/app/nav/navigation/`: menu button, dialog, and the shared deck, profile and logout controls.
+- `src/app/nav/mobile-menu/`: new component with the menu button and the full-screen dialog.
+- `src/app/nav/navigation/`: the deck, profile and logout controls, shown in the header or in the menu.
 - `src/app/ui/layout/layout.component.css`: the wrapping second header row is removed.
 - `src/app/game/scoreboard/top-layer.ts`: moves to a shared folder, because the menu needs the same closing helper.
 - `e2e/header.spec.ts`: its phone sizes now go through the menu.

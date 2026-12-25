@@ -1,21 +1,7 @@
 @if (isPhone()) {
-    <button (click)="openMenu()" aria-haspopup="dialog" aria-label="Menu" class="focusable icon-btn menu-btn"
-            type="button">
-        <svg aria-hidden="true" fill="none" height="20" viewBox="0 0 24 24" width="20">
-            <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"/>
-        </svg>
-    </button>
-    <dialog #menu (cancel)="onCancel($event)" aria-labelledby="menu-title" class="menu">
-        <div class="menu-bar">
-            <h1 class="menu-title" id="menu-title">Menu</h1>
-            <button (click)="closeMenu()" aria-label="Close menu" autofocus class="focusable icon-btn" type="button">
-                <svg aria-hidden="true" fill="none" height="20" viewBox="0 0 24 24" width="20">
-                    <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"/>
-                </svg>
-            </button>
-        </div>
+    <app-mobile-menu class="mobile-menu">
         <ng-container [ngTemplateOutlet]="controls"/>
-    </dialog>
+    </app-mobile-menu>
 } @else {
     <ng-container [ngTemplateOutlet]="controls"/>
 }
@@ -37,7 +23,7 @@
     </nav>
 
     <div class="header-actions">
-        <a (click)="closeMenu()" aria-label="Your profile" class="focusable icon-btn profile-btn" routerLink="/user">
+        <a (click)="closeMenu()" aria-label="Your profile" class="focusable profile-btn" routerLink="/user">
             <svg aria-hidden="true" fill="none" height="20" viewBox="0 0 24 24" width="20">
                 <circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="2.2"/>
                 <path d="M5 20c1.5-4 4-6 7-6s5.5 2 7 6" stroke="currentColor" stroke-linecap="round"
