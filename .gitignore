@@ -56,3 +56,6 @@ Thumbs.db
 
 # Firebase hosting deploy cache
 /.firebase/
+
+# Skill guides are fetched with npx when needed
+/.agents/skills/modern-web-guidance/guides/
