@@ -1,5 +1,3 @@
-@use '../header-button';
-
 :host {
   display: flex;
   gap: var(--gap-default);
@@ -27,22 +25,16 @@
 }
 
 .profile-btn {
-  @include header-button.icon-button;
-
   background: var(--dd-blue);
   color: var(--white);
   text-decoration: none;
 }
 
 .ghost-btn {
-  @include header-button.header-button;
-
   padding: var(--padding-s) var(--padding-m);
 }
 
 .deck-pill {
-  @include header-button.header-button;
-
   display: inline-flex;
   padding: var(--padding-s) var(--padding-m);
   text-decoration: none;
@@ -81,7 +73,7 @@
     width: 100%;
   }
 
-  // Not by color alone: high contrast mode drops the background.
+  /* Not by color alone: high contrast mode drops the background. */
   .deck-pill[aria-current="page"] {
     text-decoration: underline;
     text-decoration-thickness: 3px;

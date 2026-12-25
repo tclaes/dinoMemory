@@ -5,7 +5,7 @@ import { closeTopLayer, supportsTopLayerExit } from "../../ui/top-layer/top-laye
 @Component({
   selector: "app-mobile-menu",
   templateUrl: "./mobile-menu.component.html",
-  styleUrls: ["./mobile-menu.component.scss"],
+  styleUrls: ["../header-controls.css", "./mobile-menu.component.css"],
 })
 export class MobileMenuComponent {
   menu = viewChild.required<ElementRef<HTMLDialogElement>>("menu");

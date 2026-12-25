@@ -14,7 +14,7 @@
                     <a (click)="chooseDeck(deck.name)"
                        [attr.aria-current]="currentDeck() === deck.name ? 'page' : null"
                        [routerLink]="['/game', deck.name]"
-                       class="focusable deck-pill">
+                       class="focusable header-control deck-pill">
                         {{ deck.name }}
                     </a>
                 </li>
@@ -23,7 +23,7 @@
     </nav>
 
     <div class="header-actions">
-        <a (click)="closeMenu()" aria-label="Your profile" class="focusable profile-btn" routerLink="/user">
+        <a (click)="closeMenu()" aria-label="Your profile" class="focusable header-control icon-btn profile-btn" routerLink="/user">
             <svg aria-hidden="true" fill="none" height="20" viewBox="0 0 24 24" width="20">
                 <circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="2.2"/>
                 <path d="M5 20c1.5-4 4-6 7-6s5.5 2 7 6" stroke="currentColor" stroke-linecap="round"
@@ -31,6 +31,6 @@
             </svg>
             <span class="profile-label">Your profile</span>
         </a>
-        <button (click)="logOut()" class="focusable ghost-btn" type="button">Bye!</button>
+        <button (click)="logOut()" class="focusable header-control ghost-btn" type="button">Bye!</button>
     </div>
 </ng-template>

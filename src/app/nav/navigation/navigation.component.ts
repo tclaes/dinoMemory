@@ -15,7 +15,7 @@ const PHONE_QUERY = "(max-width: 640px)";
 @Component({
   selector: "app-navigation",
   templateUrl: "./navigation.component.html",
-  styleUrls: ["./navigation.component.scss"],
+  styleUrls: ["../header-controls.css", "./navigation.component.css"],
   imports: [MobileMenuComponent, NgTemplateOutlet, RouterLink],
 })
 export class NavigationComponent {

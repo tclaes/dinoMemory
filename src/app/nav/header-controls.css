@@ -1,6 +1,6 @@
-// Shared look of the header controls, in the header and in the phone menu.
+/* Shared look of the header controls, in the header and in the phone menu. */
 
-@mixin header-button {
+.header-control {
   background: var(--white);
   border: 2px solid var(--dd-ink);
   border-radius: 12px;
@@ -12,9 +12,7 @@
   font-weight: var(--font-weight-semibold);
 }
 
-@mixin icon-button {
-  @include header-button;
-
+.icon-btn {
   align-items: center;
   display: flex;
   height: 44px;

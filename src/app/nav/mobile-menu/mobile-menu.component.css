@@ -1,11 +1,5 @@
-@use '../header-button';
-
 :host {
   margin-inline-start: auto;
-}
-
-.icon-btn {
-  @include header-button.icon-button;
 }
 
 .menu {
@@ -40,7 +34,7 @@
     overscroll-behavior: contain;
   }
 
-  // data-closing starts the exit transition in browsers that cannot animate a closing top layer element.
+  /* data-closing starts the exit transition in browsers that cannot animate a closing top layer element. */
   &[open]:where(:not([data-closing])) {
     opacity: 1;
 
