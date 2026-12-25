@@ -85,7 +85,11 @@ test.describe('Header on a phone', () => {
 
   test('keeps the game and its timer going while the menu is open', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 700 });
-    await page.locator('app-card').first().click();
+    const image = await page.locator('app-card img').first().getAttribute('alt');
+    const pair = page.locator('app-card').filter({ has: page.getByAltText(image!, { exact: true }) });
+    await pair.nth(0).getByRole('button', { name: 'Flip card' }).click();
+    await pair.nth(1).getByRole('button', { name: 'Flip card' }).click();
+    await expect(page.locator('app-card.matched')).toHaveCount(2);
     await expect(page.locator('app-timer')).toContainText('00:01');
 
     await menuButton(page).click();
@@ -100,7 +104,9 @@ test.describe('Header on a phone', () => {
 
     await expect(menu(page)).toBeHidden();
     await expect(menuButton(page)).toBeFocused();
-    await expect(page.locator('app-timer')).not.toContainText('00:00');
+    await expect(page.locator('app-card.matched')).toHaveCount(2);
+    await expect(page.locator('app-clicks')).toContainText('1 tries');
+    expect(await page.locator('app-timer').textContent()).toMatch(/00:0[3-9]/);
   });
 
   test('closes the menu when the phone is turned sideways', async ({ page }) => {
