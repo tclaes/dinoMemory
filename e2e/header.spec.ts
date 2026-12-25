@@ -1,6 +1,7 @@
 import {expect, Page, test} from '@playwright/test';
 
 const AUTH_EMULATOR = 'http://127.0.0.1:9099';
+const PHONE = { width: 375, height: 700 };
 
 test.describe('Header on a phone', () => {
   test.beforeEach(async ({ page, request }) => {
@@ -22,7 +23,7 @@ test.describe('Header on a phone', () => {
   const menuButton = (page: Page) => page.getByRole('button', { name: 'Menu', exact: true });
   const menu = (page: Page) => page.getByRole('dialog', { name: 'Menu' });
 
-  for (const { width, height } of [{ width: 320, height: 568 }, { width: 375, height: 700 }]) {
+  for (const { width, height } of [{ width: 320, height: 568 }, PHONE]) {
     test(`shows one header row, the whole board and every control in the menu at ${width}x${height}`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await expect(menuButton(page)).toBeInViewport({ ratio: 1 });
@@ -70,7 +71,7 @@ test.describe('Header on a phone', () => {
   });
 
   test('opens a deck and signs out from the menu', async ({ page }) => {
-    await page.setViewportSize({ width: 375, height: 700 });
+    await page.setViewportSize(PHONE);
     await menuButton(page).click();
     await page.getByRole('link', { name: 'alfabet' }).click();
     await expect(menu(page)).toBeHidden();
@@ -84,7 +85,7 @@ test.describe('Header on a phone', () => {
   });
 
   test('keeps the game and its timer going while the menu is open', async ({ page }) => {
-    await page.setViewportSize({ width: 375, height: 700 });
+    await page.setViewportSize(PHONE);
     const image = await page.locator('app-card img').first().getAttribute('alt');
     const pair = page.locator('app-card').filter({ has: page.getByAltText(image!, { exact: true }) });
     await pair.nth(0).getByRole('button', { name: 'Flip card' }).click();
@@ -110,7 +111,7 @@ test.describe('Header on a phone', () => {
   });
 
   test('closes the menu when the phone is turned sideways', async ({ page }) => {
-    await page.setViewportSize({ width: 375, height: 700 });
+    await page.setViewportSize(PHONE);
     await menuButton(page).click();
     await expect(menu(page)).toBeVisible();
 
@@ -118,7 +119,7 @@ test.describe('Header on a phone', () => {
     await expect(menu(page)).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'alfabet' })).toBeVisible();
 
-    await page.setViewportSize({ width: 375, height: 700 });
+    await page.setViewportSize(PHONE);
     await expect(menuButton(page)).toBeVisible();
     await expect(menu(page)).toBeHidden();
   });

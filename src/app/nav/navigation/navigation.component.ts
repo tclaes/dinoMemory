@@ -25,10 +25,9 @@ export class NavigationComponent {
   #authService = inject(AuthService);
   #router = inject(Router);
   #globalService = inject(GlobalService);
+  #breakpointObserver = inject(BreakpointObserver);
   isPhone = toSignal(
-    inject(BreakpointObserver)
-      .observe(PHONE_QUERY)
-      .pipe(map(({ matches }) => matches)),
+    this.#breakpointObserver.observe(PHONE_QUERY).pipe(map(({ matches }) => matches)),
     { requireSync: true },
   );
   menu = viewChild<ElementRef<HTMLDialogElement>>("menu");
@@ -54,7 +53,8 @@ export class NavigationComponent {
 
   closeMenu() {
     const menu = this.menu()?.nativeElement;
-    if (menu) void closeTopLayer(menu);
+    if (!menu) return;
+    void closeTopLayer(menu);
   }
 
   // Esc closes the menu natively; where the exit cannot animate, close it by hand.
@@ -64,12 +64,10 @@ export class NavigationComponent {
     this.closeMenu();
   }
 
-  /**
-   * The router ignores a link to the current URL, so the game page cannot see
-   * that the shown deck was chosen again; restart the game here instead.
-   */
   chooseDeck(name: string) {
     this.closeMenu();
+    // The router ignores a link to the current URL, so the game page cannot see
+    // that the shown deck was chosen again; restart the game here instead.
     if (this.currentDeck() === name) {
       this.#globalService.stopGame();
     }

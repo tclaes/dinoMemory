@@ -129,7 +129,11 @@ describe('NavigationComponent', () => {
       const phone = new BehaviorSubject({matches: true});
       return {...await renderNav({phone, ...options}), phone};
     };
-    const openMenu = () => screen.getByRole('button', {name: 'Menu'}).click();
+    const renderOpenMenu = async (options: Parameters<typeof renderNav>[0] = {}) => {
+      const result = await renderPhoneNav(options);
+      screen.getByRole('button', {name: 'Menu'}).click();
+      return result;
+    };
     const menuIsOpen = () => screen.queryByRole('dialog', {name: 'Menu'}) !== null;
 
     it('shows only the menu button until the menu is opened', async () => {
@@ -141,9 +145,7 @@ describe('NavigationComponent', () => {
     });
 
     it('shows the decks, the profile and "Bye!" once in the opened menu', async () => {
-      await renderPhoneNav();
-
-      openMenu();
+      await renderOpenMenu();
 
       expect(menuIsOpen()).toBe(true);
       expect(screen.getAllByRole('navigation', {name: /choose a card set/i})).toHaveLength(1);
@@ -155,8 +157,7 @@ describe('NavigationComponent', () => {
 
     it('closes with the close button and leaves the game alone', async () => {
       const stopGame = vi.fn();
-      await renderPhoneNav({stopGame});
-      openMenu();
+      await renderOpenMenu({stopGame});
 
       screen.getByRole('button', {name: 'Close menu'}).click();
 
@@ -165,8 +166,7 @@ describe('NavigationComponent', () => {
     });
 
     it('closes by hand on Esc where the browser cannot animate the exit', async () => {
-      await renderPhoneNav();
-      openMenu();
+      await renderOpenMenu();
       const cancel = new Event('cancel', {cancelable: true});
 
       screen.getByRole('dialog').dispatchEvent(cancel);
@@ -176,8 +176,7 @@ describe('NavigationComponent', () => {
     });
 
     it('closes and opens the chosen deck', async () => {
-      await renderPhoneNav();
-      openMenu();
+      await renderOpenMenu();
 
       screen.getByRole('link', {name: 'alfabet'}).click();
 
@@ -187,8 +186,7 @@ describe('NavigationComponent', () => {
 
     it('closes and restarts the game when the shown deck is chosen again', async () => {
       const stopGame = vi.fn();
-      await renderPhoneNav({url: '/game/alfabet', selected: 'alfabet', stopGame});
-      openMenu();
+      await renderOpenMenu({url: '/game/alfabet', selected: 'alfabet', stopGame});
 
       screen.getByRole('link', {name: 'alfabet'}).click();
 
@@ -197,8 +195,7 @@ describe('NavigationComponent', () => {
     });
 
     it('closes and opens the profile page', async () => {
-      await renderPhoneNav();
-      openMenu();
+      await renderOpenMenu();
 
       screen.getByRole('link', {name: 'Your profile'}).click();
 
@@ -208,8 +205,7 @@ describe('NavigationComponent', () => {
 
     it('closes and signs out', async () => {
       const logOut = vi.fn();
-      await renderPhoneNav({logOut});
-      openMenu();
+      await renderOpenMenu({logOut});
 
       screen.getByRole('button', {name: 'Bye!'}).click();
 
@@ -218,8 +214,7 @@ describe('NavigationComponent', () => {
     });
 
     it('drops the menu on a wider screen and keeps it closed when the screen narrows again', async () => {
-      const {phone, fixture} = await renderPhoneNav();
-      openMenu();
+      const {phone, fixture} = await renderOpenMenu();
 
       phone.next({matches: false});
       fixture.detectChanges();
