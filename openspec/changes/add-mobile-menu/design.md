@@ -20,7 +20,7 @@ The scoreboard already uses a native modal `<dialog>`, with a closing helper in 
 ## Decisions
 
 ### 1. Native `<dialog>` opened with `showModal()`
-It provides the top layer, the inert page behind it, `Esc` and focus return. The dialog gets `aria-label="Menu"`; the trigger gets `aria-haspopup="dialog"`.
+It provides the top layer, the inert page behind it, `Esc` and focus return. The dialog is labelled by its visible "Menu" heading; the trigger gets `aria-haspopup="dialog"`.
 Alternatives: the `popover` attribute (leaves the page behind it reachable by keyboard, wrong for a full-screen menu); `MatSidenav` or `@angular/cdk/dialog` (extra abstraction over a platform feature).
 
 ### 2. The menu lives in `NavigationComponent`
@@ -39,7 +39,7 @@ Styles inside the menu are scoped to the dialog's class rather than a second med
 Move `top-layer.ts` and its spec from `game/scoreboard/` to `ui/top-layer/`, because both the scoreboard and the navigation use it. The menu uses `closeTopLayer()` for the close button and items, and the same `cancel` handling as the scoreboard for `Esc`. It does not need the light-dismiss helpers: a full-screen menu has no outside.
 
 ### 6. Full-screen layout
-The dialog overrides the browser's default size limits (`max-width`, `max-height`) and fills `100dvh`, with `overflow-y: auto` and `overscroll-behavior: contain`. The top row mirrors the header, with the close button where the menu button was. `display: flex` or `grid` is set only on `[open]`, otherwise the closed dialog would be visible. Items keep the existing pill look, full width, at least 44px high. The profile shows its text next to the icon.
+The dialog overrides the browser's default size limits (`max-width`, `max-height`) and fills `100dvh`, with `overflow-y: auto` and `overscroll-behavior: contain`. The top row mirrors the header, with the close button where the menu button was. The lower header would uncover a decorative circle of the layout that is painted over the timer on narrow phones, so the status bar is layered above the circles, as the deck already is. `display: flex` or `grid` is set only on `[open]`, otherwise the closed dialog would be visible. Items keep the existing pill look, full width, at least 44px high. The profile shows its text next to the icon.
 
 ## Risks / Trade-offs
 

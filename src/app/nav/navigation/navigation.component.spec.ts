@@ -2,7 +2,8 @@ import {describe, expect, it, vi} from 'vitest';
 import {Component, signal} from '@angular/core';
 import {Router} from '@angular/router';
 import {TestBed} from '@angular/core/testing';
-import {of} from 'rxjs';
+import {BreakpointObserver} from '@angular/cdk/layout';
+import {BehaviorSubject, of} from 'rxjs';
 import {render, screen} from '@testing-library/angular';
 import {NavigationComponent} from './navigation.component';
 import {AuthService} from '../../core/auth/services/auth.service';
@@ -25,13 +26,14 @@ const authService = {
 
 const decks = [{name: 'dinos'}, {name: 'alfabet'}];
 
-const renderNav = async ({url = '/', selected = 'dinos', logOut = authService.logOut, stopGame = vi.fn()} = {}) => {
+const renderNav = async ({url = '/', selected = 'dinos', logOut = authService.logOut, stopGame = vi.fn(), phone = new BehaviorSubject({matches: false})} = {}) => {
   const result = await render(NavigationComponent, {
     routes,
     providers: [
       {provide: AuthService, useValue: {...authService, logOut}},
       {provide: DeckService, useValue: {availableDecks: signal(decks), selectedDeck: signal({name: selected})}},
       {provide: GlobalService, useValue: {stopGame}},
+      {provide: BreakpointObserver, useValue: {observe: () => phone}},
     ],
   });
   await result.navigate(url);
@@ -114,5 +116,119 @@ describe('NavigationComponent', () => {
     screen.getByRole('button', {name: /bye!/i}).click();
 
     expect(logOut).toHaveBeenCalled();
+  });
+
+  it('shows no menu button on a wide screen', async () => {
+    await renderNav();
+
+    expect(screen.queryByRole('button', {name: 'Menu'})).toBeNull();
+  });
+
+  describe('on a phone', () => {
+    const renderPhoneNav = async (options: Parameters<typeof renderNav>[0] = {}) => {
+      const phone = new BehaviorSubject({matches: true});
+      return {...await renderNav({phone, ...options}), phone};
+    };
+    const openMenu = () => screen.getByRole('button', {name: 'Menu'}).click();
+    const menuIsOpen = () => screen.queryByRole('dialog', {name: 'Menu'}) !== null;
+
+    it('shows only the menu button until the menu is opened', async () => {
+      await renderPhoneNav();
+
+      expect(screen.getAllByRole('button').map(button => button.getAttribute('aria-label'))).toEqual(['Menu']);
+      expect(screen.queryByRole('link')).toBeNull();
+      expect(screen.queryByRole('navigation')).toBeNull();
+    });
+
+    it('shows the decks, the profile and "Bye!" once in the opened menu', async () => {
+      await renderPhoneNav();
+
+      openMenu();
+
+      expect(menuIsOpen()).toBe(true);
+      expect(screen.getAllByRole('navigation', {name: /choose a card set/i})).toHaveLength(1);
+      expect(screen.getAllByRole('link').map(link => link.getAttribute('href')))
+        .toEqual(['/game/dinos', '/game/alfabet', '/user']);
+      expect(screen.getByRole('button', {name: 'Bye!'})).toBeTruthy();
+    });
+
+    it('closes with the close button and leaves the game alone', async () => {
+      const stopGame = vi.fn();
+      await renderPhoneNav({stopGame});
+      openMenu();
+
+      screen.getByRole('button', {name: 'Close menu'}).click();
+
+      expect(menuIsOpen()).toBe(false);
+      expect(stopGame).not.toHaveBeenCalled();
+    });
+
+    it('closes by hand on Esc where the browser cannot animate the exit', async () => {
+      await renderPhoneNav();
+      openMenu();
+      const cancel = new Event('cancel', {cancelable: true});
+
+      screen.getByRole('dialog').dispatchEvent(cancel);
+
+      expect(cancel.defaultPrevented).toBe(true);
+      expect(menuIsOpen()).toBe(false);
+    });
+
+    it('closes and opens the chosen deck', async () => {
+      await renderPhoneNav();
+      openMenu();
+
+      screen.getByRole('link', {name: 'alfabet'}).click();
+
+      expect(menuIsOpen()).toBe(false);
+      await vi.waitFor(() => expect(TestBed.inject(Router).url).toBe('/game/alfabet'));
+    });
+
+    it('closes and restarts the game when the shown deck is chosen again', async () => {
+      const stopGame = vi.fn();
+      await renderPhoneNav({url: '/game/alfabet', selected: 'alfabet', stopGame});
+      openMenu();
+
+      screen.getByRole('link', {name: 'alfabet'}).click();
+
+      expect(menuIsOpen()).toBe(false);
+      expect(stopGame).toHaveBeenCalledTimes(1);
+    });
+
+    it('closes and opens the profile page', async () => {
+      await renderPhoneNav();
+      openMenu();
+
+      screen.getByRole('link', {name: 'Your profile'}).click();
+
+      expect(menuIsOpen()).toBe(false);
+      await vi.waitFor(() => expect(TestBed.inject(Router).url).toBe('/user'));
+    });
+
+    it('closes and signs out', async () => {
+      const logOut = vi.fn();
+      await renderPhoneNav({logOut});
+      openMenu();
+
+      screen.getByRole('button', {name: 'Bye!'}).click();
+
+      expect(menuIsOpen()).toBe(false);
+      expect(logOut).toHaveBeenCalledTimes(1);
+    });
+
+    it('drops the menu on a wider screen and keeps it closed when the screen narrows again', async () => {
+      const {phone, fixture} = await renderPhoneNav();
+      openMenu();
+
+      phone.next({matches: false});
+      fixture.detectChanges();
+      expect(menuIsOpen()).toBe(false);
+      expect(screen.getByRole('navigation', {name: /choose a card set/i})).toBeTruthy();
+
+      phone.next({matches: true});
+      fixture.detectChanges();
+      expect(menuIsOpen()).toBe(false);
+      expect(screen.getByRole('button', {name: 'Menu'})).toBeTruthy();
+    });
   });
 });

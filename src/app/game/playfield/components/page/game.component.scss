@@ -10,6 +10,11 @@
   padding-inline: var(--padding-default);
 }
 
+// Like the deck, above the decorative circles of the layout.
+.game-status-bar {
+  z-index: 1;
+}
+
 .deck {
   container: deck / inline-size;
   display: flex;
