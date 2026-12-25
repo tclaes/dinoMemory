@@ -13,6 +13,7 @@
     "rules": "storage.rules"
   },
   "firestore": {
+    "rules": "firestore.rules",
     "indexes": "firestore.indexes.json"
   },
   "emulators": {
@@ -20,6 +21,7 @@
       "port": 9099
     },
     "firestore": {
+    "rules": "firestore.rules",
       "port": 8080
     },
     "ui": {
