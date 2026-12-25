@@ -20,14 +20,20 @@
   }
 }
 
-.icon-btn {
-  align-items: center;
+.icon-btn, .ghost-btn, .deck-pill {
   background: var(--white);
   border: 2px solid var(--dd-ink);
   border-radius: 12px;
   box-shadow: 3px 3px 0 var(--dd-ink);
   color: var(--dd-ink);
   cursor: pointer;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-s);
+  font-weight: var(--font-weight-semibold);
+}
+
+.icon-btn {
+  align-items: center;
   display: flex;
   height: 44px;
   justify-content: center;
@@ -49,30 +55,11 @@
 }
 
 .ghost-btn {
-  background: var(--white);
-  border: 2px solid var(--dd-ink);
-  border-radius: 12px;
-  box-shadow: 3px 3px 0 var(--dd-ink);
-  color: var(--dd-ink);
-  cursor: pointer;
-  font-family: var(--font-family-display);
-  font-size: var(--font-size-s);
-  font-weight: var(--font-weight-semibold);
   padding: var(--padding-s) var(--padding-m);
 }
 
 .deck-pill {
-  background: var(--white);
-  border: 2px solid var(--dd-ink);
-  border-radius: 12px;
-  box-shadow: 3px 3px 0 var(--dd-ink);
-  color: var(--dd-ink);
-  cursor: pointer;
   display: inline-flex;
-  flex: 0 0 auto;
-  font-family: var(--font-family-display);
-  font-size: var(--font-size-s);
-  font-weight: var(--font-weight-semibold);
   padding: var(--padding-s) var(--padding-m);
   text-decoration: none;
   text-transform: capitalize;
@@ -123,7 +110,7 @@
   }
 
   // data-closing starts the exit transition in browsers that cannot animate a closing top layer element.
-  &:is([open]):where(:not([data-closing])) {
+  &[open]:where(:not([data-closing])) {
     opacity: 1;
 
     @starting-style {
@@ -142,9 +129,7 @@
   .deck-pill, .profile-btn, .ghost-btn {
     align-items: center;
     display: flex;
-    font-family: var(--font-family-display);
     font-size: var(--font-size-ml);
-    font-weight: var(--font-weight-semibold);
     gap: var(--gap-s);
     height: auto;
     justify-content: center;

@@ -28,7 +28,7 @@
                     <a (click)="chooseDeck(deck.name)"
                        [attr.aria-current]="currentDeck() === deck.name ? 'page' : null"
                        [routerLink]="['/game', deck.name]"
-                       class="focusable deck-pill drawer-pill">
+                       class="focusable deck-pill">
                         {{ deck.name }}
                     </a>
                 </li>
