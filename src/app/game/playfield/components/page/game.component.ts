@@ -10,7 +10,7 @@ import { GameStatusBarComponent } from "../../../game-status-bar/components/game
 @Component({
   selector: "app-game",
   templateUrl: "./game.component.html",
-  styleUrls: ["./game.component.scss"],
+  styleUrls: ["./game.component.css"],
   imports: [DeckComponent, GameStatusBarComponent, ScoreboardComponent],
 })
 export class GameComponent {

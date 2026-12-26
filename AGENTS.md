@@ -4,6 +4,7 @@
 - Branch from `development` and open pull requests against `development`, never `master`.
 - To release, open a pull request from `development` to `master` and merge it with a merge commit; a squash or rebase makes the two branches diverge. Merging to `master` deploys to the live site.
 - Code style (early returns, KISS, YAGNI, font tokens): see [coding-style.md](docs/coding-style.md) before writing code.
+- Styles: always write native CSS in `.css` files. No Sass mixins or other Sass features, and no new `.scss` files; see [coding-style.md](docs/coding-style.md#styling-native-css).
 
 ## Where things live (`src/app/`)
 

@@ -31,6 +31,13 @@ return user.name;
 - Build only what the current task needs. No speculative parameters, options, hooks or layers "for later".
 - Delete unused code instead of keeping it around.
 
+## Styling: native CSS
+
+- Write new styles in `.css` files with native features: custom properties, nesting, `:is()` and `:where()`.
+- No Sass: no `@mixin`/`@include`, `@use`, `@extend`, `$variables` or `//` comments.
+- Share a look with a class, not a mixin. When several components need it, put the class in a `.css` file and list that file in their `styleUrls` (see `src/app/nav/header-controls.css`).
+- Some older files are still `.scss`. Do not add Sass features to them.
+
 ## Styling: reuse the font tokens
 
 - Fonts come only from `src/styles/typography.css`: `font-family`, `font-size` and `font-weight` must be `var(--font-…)` (enforced by `npm run lint:styles`).

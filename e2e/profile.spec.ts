@@ -79,9 +79,8 @@ test.describe('Profile page', () => {
 
   test('fits a narrow mobile viewport without horizontal scrolling', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 700 });
-    // Go there directly: the existing header is wider than 375px, so clicking its
-    // profile button makes Playwright scroll the clipped layout sideways.
-    await page.goto('/user');
+    await page.getByRole('button', { name: 'Menu' }).click();
+    await page.getByRole('link', { name: 'Your profile' }).click();
 
     const card = page.locator('.auth-card');
     await expect(card).toBeVisible();

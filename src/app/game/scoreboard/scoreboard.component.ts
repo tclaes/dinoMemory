@@ -30,7 +30,7 @@ import {
 } from '@angular/material/table';
 import {MatButton} from '@angular/material/button';
 import {DurationPipe} from '../game-status-bar/format/duration.pipe';
-import {closeTopLayer, isOutsideDialog, lacksClosedBy, supportsTopLayerExit} from './top-layer';
+import {closeTopLayer, isOutsideDialog, lacksClosedBy, supportsTopLayerExit} from '../../ui/top-layer/top-layer';
 
 @Component({
   selector: 'app-scoreboard',

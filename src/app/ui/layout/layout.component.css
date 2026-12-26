@@ -43,10 +43,6 @@ header {
     gap: var(--gap-s);
     padding: var(--padding-s) var(--padding-default);
   }
-
-  @media screen and (max-width: 640px) {
-    flex-wrap: wrap;
-  }
 }
 
 .header_logo {
