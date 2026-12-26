@@ -140,9 +140,11 @@ test.describe('Alfabet deck', () => {
 
     const newGame = scoreboard.getByRole('button', { name: 'New game?' });
     await expect(newGame).toBeFocused();
-    const background = await newGame.evaluate((button) => getComputedStyle(button).backgroundColor);
+    // The last card can lie under the button, so the pointer may already be on it.
+    await page.mouse.move(0, 0);
+    await expect(newGame).toHaveCSS('background-color', 'rgb(255, 255, 255)');
     await newGame.hover();
-    await expect(newGame).not.toHaveCSS('background-color', background);
+    await expect(newGame).toHaveCSS('background-color', 'rgb(255, 210, 63)');
     await newGame.click();
 
     await expect(page.locator('app-scoreboard')).toHaveCount(0);
