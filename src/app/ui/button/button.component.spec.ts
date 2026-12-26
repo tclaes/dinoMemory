@@ -30,6 +30,12 @@ describe("ButtonComponent", () => {
     expect(button.classList).toContain("focusable");
   });
 
+  it("gives a link the same look", async () => {
+    await render(`<a appButton variant="ghost" href="/user">Profile</a>`, { imports: [ButtonComponent] });
+
+    expect(screen.getByRole("link", { name: "Profile" }).dataset["variant"]).toBe("ghost");
+  });
+
   it("does not react to clicks while it is disabled", async () => {
     const play = vi.fn();
     const disabled = signal(true);

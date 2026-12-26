@@ -24,37 +24,19 @@
   display: none;
 }
 
-/* Links that look like the buttons next to them. */
-.deck-pill, .profile-btn {
-  background: var(--white);
-  border: 2px solid var(--dd-ink);
-  border-radius: var(--radius-l);
-  box-shadow: 3px 3px 0 var(--dd-ink);
-  color: var(--dd-ink);
-  font-family: var(--font-family-display);
-  font-size: var(--font-size-s);
-  font-weight: var(--font-weight-semibold);
-  text-decoration: none;
-}
-
 .profile-btn {
-  align-items: center;
-  background: var(--dd-blue);
-  color: var(--white);
-  display: flex;
-  height: 44px;
-  justify-content: center;
-  width: 44px;
+  --button-background: var(--dd-blue);
+  --button-background-hover: var(--dd-blue);
+  --button-color: var(--white);
 }
 
 .deck-pill {
-  display: inline-flex;
-  padding: var(--padding-s) var(--padding-m);
   text-transform: capitalize;
 
   &[aria-current="page"] {
-    background: var(--dd-pink);
-    color: var(--white);
+    --button-background: var(--dd-pink);
+    --button-background-hover: var(--dd-pink-dark);
+    --button-color: var(--white);
   }
 }
 
@@ -75,12 +57,9 @@
   }
 
   .deck-pill, .profile-btn, .log-out {
-    align-items: center;
-    display: flex;
     font-size: var(--font-size-ml);
     gap: var(--gap-s);
     height: auto;
-    justify-content: center;
     padding: var(--padding-default);
     width: 100%;
   }
