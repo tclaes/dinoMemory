@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { form, FormField } from "@angular/forms/signals";
 import { AuthService } from "../../../core/auth/services/auth.service";
+import { ButtonComponent } from "../../../ui/button/button.component";
 import { applyCredentialRules } from "../../auth-schema";
 
 interface LoginData {
@@ -13,7 +14,7 @@ interface LoginData {
   selector: "app-login",
   templateUrl: "./login.component.html",
   styleUrls: ["./login.component.scss"],
-  imports: [RouterLink, FormField],
+  imports: [ButtonComponent, RouterLink, FormField],
 })
 export class LoginComponent {
   loginModel = signal<LoginData>({

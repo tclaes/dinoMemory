@@ -35,7 +35,7 @@ return user.name;
 
 - Write new styles in `.css` files with native features: custom properties, nesting, `:is()` and `:where()`.
 - No Sass: no `@mixin`/`@include`, `@use`, `@extend`, `$variables` or `//` comments.
-- Share a look with a class, not a mixin. When several components need it, put the class in a `.css` file and list that file in their `styleUrls` (see `src/app/nav/header-controls.css`).
+- Share a look with a class, not a mixin. When several components need it, put the class in a `.css` file and list that file in their `styleUrls`.
 - Some older files are still `.scss`. Do not add Sass features to them.
 
 ## Styling: reuse the font tokens

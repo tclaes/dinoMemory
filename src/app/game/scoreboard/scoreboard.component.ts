@@ -28,8 +28,8 @@ import {
   MatRowDef,
   MatTable
 } from '@angular/material/table';
-import {MatButton} from '@angular/material/button';
 import {DurationPipe} from '../game-status-bar/format/duration.pipe';
+import {ButtonComponent} from '../../ui/button/button.component';
 import {closeTopLayer, isOutsideDialog, lacksClosedBy, supportsTopLayerExit} from '../../ui/top-layer/top-layer';
 
 @Component({
@@ -44,7 +44,7 @@ import {closeTopLayer, isOutsideDialog, lacksClosedBy, supportsTopLayerExit} fro
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
               <h2 id="scoreboard-title" aria-live="polite">{{ title() }}</h2>
-              <button type="button" class="scoreboard-close" aria-label="Close scoreboard" (click)="close()">
+              <button appButton variant="icon" type="button" aria-label="Close scoreboard" (click)="close()">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                       <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
                   </svg>
@@ -69,11 +69,12 @@ import {closeTopLayer, isOutsideDialog, lacksClosedBy, supportsTopLayerExit} fro
               <tr mat-row *matRowDef="let row; columns: displayedColumns; let i = index"
                   [class.mine]="i === ownIndex()" [attr.aria-current]="i === ownIndex() ? 'true' : null"></tr>
           </table>
-          <button id="won" class="button" autofocus (click)="newGame()" mat-stroked-button>New game?</button>
+          <button id="won" appButton variant="secondary" type="button" autofocus (click)="newGame()">New game?</button>
       </dialog>
   `,
   styleUrls: ['./scoreboard.component.scss'],
   imports: [
+    ButtonComponent,
     DurationPipe,
     MatRow,
     MatHeaderRow,
@@ -81,7 +82,6 @@ import {closeTopLayer, isOutsideDialog, lacksClosedBy, supportsTopLayerExit} fro
     MatHeaderCell,
     MatCell,
     MatRowDef,
-    MatButton,
     MatHeaderRowDef,
     MatCellDef,
     MatHeaderCellDef,

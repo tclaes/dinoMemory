@@ -27,7 +27,7 @@
     }
 
     <div class="auth-actions">
-      <button type="submit" class="focusable btn-primary" [disabled]="nameForm().invalid() || nameSaving()">Save name</button>
+      <button appButton type="submit" [disabled]="nameForm().invalid() || nameSaving()">Save name</button>
     </div>
   </form>
 
@@ -74,7 +74,7 @@
       }
 
       <div class="auth-actions">
-        <button type="submit" class="focusable btn-primary" [disabled]="passwordForm().invalid() || passwordSaving()">Change password</button>
+        <button appButton type="submit" [disabled]="passwordForm().invalid() || passwordSaving()">Change password</button>
       </div>
     </form>
   }

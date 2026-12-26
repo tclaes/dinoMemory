@@ -138,7 +138,14 @@ test.describe('Alfabet deck', () => {
     await expect(scoreboard).toHaveCSS('opacity', '1');
     await expect(scoreboard.getByRole('heading')).toHaveText(/^You're #\d+$/);
 
-    await scoreboard.getByRole('button', { name: 'New game?' }).click();
+    const newGame = scoreboard.getByRole('button', { name: 'New game?' });
+    await expect(newGame).toBeFocused();
+    // The last card can lie under the button, so the pointer may already be on it.
+    await page.mouse.move(0, 0);
+    await expect(newGame).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+    await newGame.hover();
+    await expect(newGame).toHaveCSS('background-color', 'rgb(255, 210, 63)');
+    await newGame.click();
 
     await expect(page.locator('app-scoreboard')).toHaveCount(0);
     await expect(page.locator('app-card.matched')).toHaveCount(0);

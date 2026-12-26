@@ -18,26 +18,3 @@
   width: max-content;
   z-index: 10;
 }
-
-button {
-  border: 0;
-  border-radius: var(--radius-s);
-  color: inherit;
-  cursor: pointer;
-  font-family: inherit;
-  font-size: inherit;
-}
-
-.reload {
-  background: var(--dd-pink);
-  border: 2px solid var(--dd-ink);
-  color: var(--white);
-  font-weight: var(--font-weight-semibold);
-  padding: var(--padding-xs) var(--padding-default);
-}
-
-.close {
-  background: none;
-  display: flex;
-  padding: var(--padding-xs);
-}
