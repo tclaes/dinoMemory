@@ -1,6 +1,8 @@
 # Dino Memory Game
 
 - create a new branch for new feature, named `<type>/<kebab-name>` with type `feature`, `fix`, `chore` or `ci`
+- Branch from `development` and open pull requests against `development`, never `master`.
+- To release, open a pull request from `development` to `master` and merge it with a merge commit; a squash or rebase makes the two branches diverge. Merging to `master` deploys to the live site.
 - Code style (early returns, KISS, YAGNI, font tokens): see [coding-style.md](docs/coding-style.md) before writing code.
 
 ## Where things live (`src/app/`)
@@ -17,5 +19,5 @@
 - Commands: `package.json` scripts. The shell starts in the repo root.
 - e2e: `npm run e2e` boots the Auth and Firestore emulators and the dev server itself (needs JDK 21; `firebase-tools` is pinned in `playwright.config.ts`).
 - `src/environments/` is gitignored; e2e uses `environment.e2e.ts` via an `angular.json` fileReplacement.
-- Firestore rules: `firestore.rules`, also loaded by the emulator. CI does not deploy them; after a merge run `npx firebase-tools deploy --only firestore:rules`.
+- Firestore rules: `firestore.rules`, also loaded by the emulator. CI does not deploy them; after a release to `master` run `npx firebase-tools deploy --only firestore:rules`.
 - CI: `test.yml` (lint, unit, e2e), `deploy.yml` (master → live), `firebase-hosting-pull-request.yml` (PR previews).
